@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch-and-Bound Solver</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <h1>Interactive Branch-and-Bound Solver</h1>
+  <p class="sub">Step through the algorithm, then click any node to inspect it.</p>
+
+  <div class="two">
+    <section class="card">
+      <h2>1. Problem formulation</h2>
+      <div class="math">
+        <b>Maximize</b> &nbsp; z = 8x₁ + 11x₂<br>
+        <b>Subject to</b><br>
+        &emsp;5x₁ + 7x₂ ≤ 40<br>
+        &emsp;4x₁ + 2x₂ ≤ 24<br>
+        &emsp;x₁, x₂ ≥ 0 and integer
+      </div>
+    </section>
+    <section class="card">
+      <h2>2. LP relaxation</h2>
+      <p>Drop the integer requirement and solve over the continuous region.</p>
+      <div id="relaxation" class="math"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>3. Run Branch-and-Bound</h2>
+    <div class="controls">
+      <label>Node selection
+        <select id="selection">
+          <option value="best">Best bound first</option>
+          <option value="dfs">Depth first</option>
+          <option value="bfs">Breadth first</option>
+        </select>
+      </label>
+      <label>Branching variable
+        <select id="branching">
+          <option value="most">Most fractional</option>
+          <option value="x1">x₁ first</option>
+          <option value="x2">x₂ first</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="rounding"> Round bounds down (z is integer at integer points)</label>
+    </div>
+    <div class="controls" style="margin-top:10px">
+      <button id="reset">Reset</button>
+      <button id="back">◀ Back</button>
+      <button id="step" class="primary">Step ▶</button>
+      <button id="play">Auto play</button>
+      <button id="end">Run to end</button>
+      <span id="counter"></span>
+    </div>
+    <div class="message" id="message" aria-live="polite"></div>
+    <div class="stats">
+      <div class="stat"><span>Incumbent (best integer z)</span><strong id="sIncumbent"></strong></div>
+      <div class="stat"><span>Incumbent solution</span><strong id="sSolution"></strong></div>
+      <div class="stat"><span>Global upper bound</span><strong id="sBound"></strong></div>
+      <div class="stat"><span>Nodes explored</span><strong id="sExplored"></strong></div>
+      <div class="stat"><span>Open nodes</span><strong id="sOpen"></strong></div>
+    </div>
+  </section>
+
+  <section class="card" id="final" hidden></section>
+
+  <section class="card">
+    <h2>4. Search tree</h2>
+    <div class="legend" id="legend"></div>
+    <div class="scroll" id="treeBox"><svg id="tree" role="img" aria-label="Branch-and-Bound search tree"></svg></div>
+  </section>
+
+  <div class="two">
+    <section class="card">
+      <h2>Node inspector</h2>
+      <div id="inspector"></div>
+    </section>
+    <section class="card">
+      <h2>Feasible region of selected node</h2>
+      <div id="plot"></div>
+    </section>
+  </div>
+
+  <div class="two">
+    <section class="card">
+      <h2>All nodes</h2>
+      <div class="scroll"><table id="nodeTable"></table></div>
+    </section>
+    <section class="card">
+      <h2>Algorithm log</h2>
+      <ol id="log"></ol>
+    </section>
+  </div>
+</main>
+
+<script src="solver.js"></script>
+
+<script src="ui.js"></script>
+</body>
+</html>
