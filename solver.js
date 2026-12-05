@@ -98,8 +98,14 @@ function branchAndBound(opts) {
         msg += n.reason;
       }
     }
-    record(msg, n.id);
-    return n;
+        const whyNode = {best:"it has the highest LP bound among the open nodes",
+      dfs:"depth first takes the most recently added open node",
+      bfs:"breadth first takes the oldest open node"}[opts.selection];
+    const whyVar = {most:"its fractional part is closest to 0.5 among the fractional variables",
+      x1:"the rule picks x₁ if it is fractional, otherwise x₂",
+      x2:"the rule picks x₂ if it is fractional, otherwise x₁"}[opts.branching];
+    n.reason += ` Node chosen because ${whyNode}. ${name} chosen because ${whyVar}.`;
+    record(`Selected node ${n.id}. ${n.reason}`, n.id);
   }
 
   function pickNext() {
