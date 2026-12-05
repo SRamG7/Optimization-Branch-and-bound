@@ -1,0 +1,13 @@
+
+<section class="card">
+  <h2>How it works</h2>
+  <p>Branch and Bound is a method used to find the best possible solution when the variables must have whole-number values. It works by breaking the original problem into smaller problems and checking which ones can lead to the best result.</p>
+  <ol>
+    <li><b>Relax:</b> First, we solve the problem without requiring the variables to be integers. This gives us an initial solution, which in this case is z = 63.556, with x₁ = 4.889 and x₂ = 2.222.</li>
+    <li><b>Branch:</b> Since some of the variables have decimal values, we choose one of them and divide the problem into two smaller cases. For example, if x₂ = 2.222, we create two new possibilities: x₂ ≤ 2 and x₂ ≥ 3.</li>
+    <li><b>Bound:</b> Next, we look at the best value each smaller problem could possibly achieve. This helps us determine whether that branch is worth exploring further.</li>
+    <li><b>Prune:</b> We eliminate branches that cannot give us a better answer. This happens when a problem has no feasible solution, when we already have an integer solution, or when its best possible value cannot improve our current best solution.</li>
+    <li><b>Finish:</b> We repeat this process until there are no more branches to explore. At that point, the best integer solution found is the optimal one.</li>
+  </ol>
+  <p>Using the default settings, the method explores 11 nodes and finds an optimal solution of x₁ = 1 and x₂ = 5, with a final value of z = 63.</p>
+</section>
